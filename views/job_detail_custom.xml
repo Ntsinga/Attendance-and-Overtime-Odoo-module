@@ -1,0 +1,27 @@
+<odoo>
+    <template id="job_detail_custom" inherit_id="website_hr_recruitment.detail">
+        <!-- Customize based on the category -->
+        <xpath expr="//div[@class='o_website_hr_recruitment_job_description']" position="replace">
+            <!-- For Full-time Jobs -->
+            <t t-if="job.category != 'call-to-action'">
+                <div t-field="job.description"/>
+                <!-- Add other full-time specific details here -->
+            </t>
+
+            <!-- For Call to Action Jobs -->
+            <t t-if="job.category == 'call-to-action'">
+                <div t-field="job.description"/>
+                <!-- Add call-to-action specific details here -->
+            </t>
+        </xpath>
+
+        <!-- Example: Adding a special message for Call to Action jobs -->
+        <xpath expr="//div[@class='o_job_infos']" position="inside">
+            <t t-if="job.category == 'call-to-action'">
+                <div class="alert alert-info">
+                    <strong>Note:</strong> This is a call to action job. Please pay special attention to the criteria.
+                </div>
+            </t>
+        </xpath>
+    </template>
+</odoo>

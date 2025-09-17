@@ -1,9 +1,2 @@
 <odoo>
-    <record id="group_job_sector_user" model="res.groups">
-        <field name="name">Job Sector User</field>
-    </record>
-
-    <record id="group_job_sector_manager" model="res.groups">
-        <field name="name">Job Sector Manager</field>
-    </record>
 </odoo>

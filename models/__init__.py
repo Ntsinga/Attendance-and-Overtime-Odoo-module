@@ -1,1 +1,2 @@
-from . import hr_job, hr_applicant,hr_recruitment_stage,hr_recruitment_tag,whatsapp_message_wizard,google_translate_language,custom_mail
+from . import hr_attendance,afr_overtime_request
+from . import res_company,res_config_settings

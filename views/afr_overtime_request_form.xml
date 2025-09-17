@@ -1,0 +1,73 @@
+<!-- views/afr_overtime_request_views.xml -->
+<odoo>
+  <record id="afr_overtime_request_form" model="ir.ui.view">
+    <field name="name">afr.overtime.request.form</field>
+    <field name="model">afr.overtime.request</field>
+    <field name="arch" type="xml">
+      <form string="Overtime Request">
+         <header>
+        <!-- Status bar -->
+        <field name="state" widget="statusbar"
+               statusbar_visible="draft,manager_to_approve,hr_to_approve,approved,rejected"/>
+
+        <!-- Submit (any requester) -->
+        <button name="action_submit" type="object" string="Submit"
+                class="oe_highlight"
+                invisible="state != 'draft'"/>
+
+        <!-- Manager step (visible to HR Users and/or line managers) -->
+        <button name="action_manager_approve" type="object" string="Approve"
+                class="oe_highlight"
+                groups="hr.group_hr_user"
+                invisible="state != 'manager_to_approve' or not can_manager_approve"/>
+        <button name="action_manager_reject" type="object" string="Reject"
+                class="btn-secondary"
+                groups="hr.group_hr_user"
+                invisible="state != 'manager_to_approve' or not can_manager_approve"/>
+
+        <!-- HR step (visible to HR Managers) -->
+        <button name="action_hr_approve" type="object" string="Approve"
+                class="oe_highlight"
+                groups="hr.group_hr_manager"
+                invisible="state != 'hr_to_approve' or not can_hr_approve"/>
+        <button name="action_hr_reject" type="object" string="Reject"
+                class="btn-secondary"
+                groups="hr.group_hr_manager"
+                invisible="state != 'hr_to_approve' or not can_hr_approve"/>
+      </header>
+        <sheet>
+          <group>
+            <field name="employee_id"/>
+            <field name="date"/>
+            <field name="start_time"/>
+            <field name="end_time"/>
+            <field name="duration" readonly="1"/>
+            <field name="reason"/>
+            <field name="state" readonly="1"/>
+          </group>
+        </sheet>
+        <!-- Put chatter INSIDE <form>, but OUTSIDE <sheet> -->
+        <chatter/>
+      </form>
+    </field>
+  </record>
+
+  <record id="afr_overtime_request_list" model="ir.ui.view">
+    <field name="name">afr.overtime.request.list</field>
+    <field name="model">afr.overtime.request</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="employee_id"/>
+        <field name="date"/>
+        <field name="duration"/>
+        <field name="state"/>
+      </list>
+    </field>
+  </record>
+  <record id="request_list" model="ir.actions.act_window">
+    <field name="name">Overtime Requests</field>
+    <field name="res_model">afr.overtime.request</field>
+    <field name="view_mode">list,form</field>
+  </record>
+</odoo>
+

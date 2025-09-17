@@ -1,0 +1,4 @@
+<odoo>
+<menuitem id="menu_root_afr_overtime" name="Overtime" sequence="10"/>
+    <menuitem id="menu_root_afr_overtime_request" parent="menu_root_afr_overtime" name="Overtime Requests" sequence="20" action="request_list"/>
+ </odoo>

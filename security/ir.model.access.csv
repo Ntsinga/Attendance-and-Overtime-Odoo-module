@@ -1,20 +1,4 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_job_sector_user,job.sector user,model_job_sector,,1,0,0,0
-access_job_sector_manager,job.sector manager,model_job_sector,base.group_user,1,1,1,1
-access_countries_user,access.countries.user,model_countries,,1,0,0,0
-access_countries_manager,access.countries.manager,model_countries,,1,1,1,1
-access_regions_user,access.regions.user,model_regions,,1,0,0,0
-access_regions_manager,access.regions.manager,model_regions,,1,1,1,1
-access_external_api_data_user,external.api.data user,model_external_api_data,,1,0,0,0
-access_external_api_data_manager,external.api.data manager,model_external_api_data,base.group_user,1,1,1,1
-access_hr_recruitment_tag_user,hr.recruitment.tag user,model_hr_recruitment_tag,,1,0,0,0
-access_hr_recruitment_tag_manager,hr.recruitment.tag manager,model_hr_recruitment_tag,base.group_user,1,1,1,1
-access_district_user,district user,model_districts,,1,0,0,0
-access_district_manager,district manager,model_districts,base.group_user,1,1,1,1
-access_whatsapp_message_wizard,access.whatsapp.message.wizard,model_whatsapp_message_wizard,,1,1,1,0
-access_google_translate_language_user,google.translate.language user,model_google_translate_language,,1,0,0,0
-access_google_translate_language_manager,google.translate.language manager,model_google_translate_language,base.group_user,1,1,1,1
-access_job_country_user,job.country user,model_job_country,,1,0,0,0
-access_job_country_manager,job.country manager,model_job_country,base.group_user,1,1,1,1
-access_job_country_user,job.region user,model_job_region,,1,0,0,0
-access_job_region_manager,job.region manager,model_job_region,base.group_user,1,1,1,1
+access_afr_overtime_request_user,afr.overtime.request user,model_afr_overtime_request,base.group_user,1,1,1,1
+access_afr_overtime_request_manager,afr.overtime.request manager,model_afr_overtime_request,base.group_user,1,1,1,1
+

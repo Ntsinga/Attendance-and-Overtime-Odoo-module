@@ -1,0 +1,17 @@
+<odoo>
+  <record id="afr_res_company_view_form" model="ir.ui.view">
+    <field name="name">res.company.form.afr.overtime.approver</field>
+    <field name="model">res.company</field>
+    <field name="inherit_id" ref="base.view_company_form"/>
+    <field name="arch" type="xml">
+      <!-- Put it after the email field in the right column -->
+      <xpath expr="//page[@name='general_info']//field[@name='email']" position="after">
+        <field name="overtime_hr_user_id"
+               string="Default HR Approver"
+               domain="[('share','=',False)]"
+               options="{'no_open': True, 'no_create_edit': True}"/>
+      </xpath>
+    </field>
+  </record>
+</odoo>
+

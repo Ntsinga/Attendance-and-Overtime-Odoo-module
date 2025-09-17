@@ -1,0 +1,24 @@
+<odoo>
+<record id="afr_attendance_view_form_inherit" model="ir.ui.view">
+    <field name="name">hr.attendance.view.afr.anomalies</field>
+    <field name="model">hr.attendance</field>
+    <field name="inherit_id" ref="hr_attendance.hr_attendance_view_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet//field[@name='worked_hours']" position="after">
+          <field name="anomaly_state" widget="badge" readonly="1"
+       decoration-danger="anomaly_state in ('open','mixed')"
+       decoration-warning="anomaly_state in ('late','early')"
+       decoration-success="anomaly_state == 'ok'"/>
+        </xpath>
+              <xpath expr="//sheet//field[@name='anomaly_state']" position="after">
+        <field name="minutes_late" string="Minutes Late"
+               readonly="1" optional="show"
+               invisible="minutes_late == 0"/>
+        <field name="early_leave_minutes" string="Early Leave (min)"
+               readonly="1" optional="show"
+               invisible="early_leave_minutes == 0"/>
+      </xpath>
+
+    </field>
+</record>
+</odoo>
